@@ -31,7 +31,7 @@
 </script>
 
 <!-- Corpus texte intégral indexé (Terrain 141 p. + Sommet 143 p.) -->
-<script src="book_data.js?v=49"></script>
+<script src="book_data.js?v=50"></script>
 
 <style>
 /* ==========================================================================
@@ -2034,6 +2034,7 @@ body.is-immersive-reading .immersive-hud-pill {
     .zoom-pct-btn { padding: 0 6px; min-width: 44px; font-size: 10.5px; }
     #mirror-floor-quick-btn { padding: 4px 7px; font-size: 9.5px; height: 32px; gap: 4px; }
     .legal-link-btn { display: none; }
+    #bottom-bar .site-version-lbl { display: none; }
 
     #home-legal-footer {
         left: 50%;
@@ -2170,11 +2171,19 @@ body.is-immersive-reading .immersive-hud-pill {
     .folio-box { height: 30px; min-width: 90px; font-size: 11px; }
     .zoom-cluster { height: 30px; }
     .legal-link-btn { display: none; }
+    #bottom-bar .site-version-lbl { display: none; }
 
     .drawer-header { padding: 10px 14px 8px; }
     .side-tabs { padding: 7px 14px; }
     .elevator-panel { padding: 8px 14px; }
     .floor-cell-btn { height: 28px; font-size: 11px; }
+}
+.site-version-lbl {
+    font-size: 10px;
+    opacity: 0.45;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    user-select: none;
 }
 </style>
 </head>
@@ -2272,7 +2281,7 @@ body.is-immersive-reading .immersive-hud-pill {
 
     <div id="stage-3d-canvas-wrap" aria-label="Objet-livre 3D interactif Les 9 Étages"></div>
     <div id="stage-fallback-card">
-        <img id="fallback-cover-img" src="cover_terrain.jpg?v=24" alt="Couverture Les 9 étages">
+        <img id="fallback-cover-img" src="cover_terrain.jpg?v=50" alt="Couverture Les 9 étages">
     </div>
 
     <div class="home-bottom-dock">
@@ -2318,6 +2327,8 @@ body.is-immersive-reading .immersive-hud-pill {
         <button onclick="openLegalModal()">Mentions légales</button>
         <span>·</span>
         <span>© 2026 Alexandre ROUX</span>
+        <span>·</span>
+        <span class="site-version-lbl" title="Version de la liseuse">v50</span>
     </div>
 </main>
 
@@ -2413,6 +2424,7 @@ body.is-immersive-reading .immersive-hud-pill {
                 </div>
 
                 <button class="legal-link-btn" onclick="openLegalModal()">Mentions légales</button>
+                <span class="site-version-lbl" title="Version de la liseuse">v50</span>
             </div>
         </div>
     </footer>
@@ -2460,6 +2472,8 @@ body.is-immersive-reading .immersive-hud-pill {
         <button onclick="closeTocDrawer(); openLegalModal();">Mentions légales</button>
         <span>·</span>
         <span>© 2026 Alexandre ROUX</span>
+        <span>·</span>
+        <span class="site-version-lbl" title="Version de la liseuse">v50</span>
     </div>
 </aside>
 
@@ -2590,7 +2604,8 @@ body.is-immersive-reading .immersive-hud-pill {
 /* ==========================================================================
    ARCHITECTURE ÉDITORIALE EXACTE DES DEUX VERSANTS (FOLIOS IMPRIMÉS 1:1)
    ========================================================================== */
-const ASSET_VERSION = '49';
+const ASSET_VERSION = '50';
+document.querySelectorAll('.site-version-lbl').forEach(el => { el.textContent = 'v' + ASSET_VERSION; });
 const STORAGE_KEY = 'LES_9_ETAGES_READER_V18';
 
 const BOOK_META = {
